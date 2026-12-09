@@ -1,1 +1,58 @@
+<!doctype html>
+<!--
+  BookstoreGUI.html  (pseudocode 4.1 BookstoreGUI)
+  The basic layout of the page: top bar, main area, chat box, and the "methods called" bar.
+  The screens themselves (home, login, book page, ...) are drawn into the main area by BookstoreGUI.js.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big O Smart Bookstore</title>
 
+<!-- fonts and our styles -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+
+<!-- small "O" icon in the browser tab -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232F4B7C'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Georgia'>O</text></svg>">
+</head>
+<body>
+
+<!-- top bar: store name + links (Home, My account, Admin panel, Log in, Register, Log out) -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/" style="color:inherit;text-decoration:none">Big O Smart Bookstore <small>CSc 322</small></a>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- main area: BookstoreGUI.js draws the current screen in here -->
+    <div class="stack" id="view"></div>
+
+    <!-- chat box on the right (showChatBox) -->
+    <aside class="panel chat">
+      <div class="section-h"><h2>Ask the bookstore</h2><span class="small muted" id="ollama"></span></div>
+      <div class="log" id="log">
+        <div class="a">Hi! Ask me about our books, hours, VIP rules, your account, and more.</div>
+      </div>
+      <form class="row" id="chatForm">
+        <input type="text" id="chatInput" class="grow" placeholder="Type a question..." autocomplete="off">
+        <button class="btn primary">Send</button>
+      </form>
+    </aside>
+
+  </div>
+</main>
+
+<!-- bottom bar: shows which class methods ran after each click -->
+<footer class="trace"><div class="wrap"><span class="lbl">Methods called</span><span id="trace">-</span></div></footer>
+
+<!-- the face recognition library, then our screens -->
+<script src="/static/js/face-api.js"></script>
+<script src="/static/BookstoreGUI.js"></script>
+</body>
+</html>
