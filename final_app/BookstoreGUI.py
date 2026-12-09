@@ -436,3 +436,13 @@ def admin_reopen():
     if error:
         return fail(error)
     return ok(message=f"{form.get('userID')} is active again")
+
+#  start the app
+
+if __name__ == "__main__":
+    print("\n  Big O Smart Bookstore running at  http://localhost:5050\n")
+    if OllamaLLM.available():
+        print("  Ollama: found")
+    else:
+        print("  Ollama: not running (chat still answers from local files)")
+    app.run(host="127.0.0.1", port=5050, threaded=True)
