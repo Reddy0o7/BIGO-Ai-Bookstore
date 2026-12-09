@@ -283,3 +283,31 @@ def deposit():
     if error:
         return fail(error)
     return ok(message=f"Deposited. New balance ${user.balance:.2f}")
+
+#  register and log in
+
+def read_voice_clips(clips):
+    """The browser sends each voice clip as text (base64). Turn them back into WAV files."""
+    wav_files = []
+    for clip in clips or []:
+        try:
+            wav_files.append(base64.b64decode(clip.split(",")[-1]))
+        except Exception:
+            pass      # skip a broken clip
+    return wav_files
+
+
+@app.post("/api/register")
+def register():
+    """Visitor.register(): username + face fingerprints and/or voice clips."""
+    trace("Visitor.register")
+    form = request.get_json(force=True)
+    user, error = AuthManager.registerUser(
+        form.get("username"),
+        form.get("name"),
+        form.get("faces") or [],                 # the 128-number face fingerprints
+        read_voice_clips(form.get("voices")),     # the WAV clips
+        bool(form.get("superUser")))              # first-run super-user setup
+    if error:
+        return fail(error)
+    return ok(message=f"Welcome, {user.name}! Your account is ready. Now log in with your face or voice.")
