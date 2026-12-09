@@ -113,3 +113,70 @@ def status():
                 and not VoiceRecognizer.enrolled(user.userID):
             su_needs_setup.append(user.userID)
     return ok(ollama=OllamaLLM.available(), suSetupNeeded=su_needs_setup)
+
+# home, browse, search
+
+@app.get("/api/home")
+def home():
+    """showHomePage(): top 3 books (changed by mood if logged in with face)."""
+    trace("BookstoreGUI.showHomePage")
+    user = current_user()
+    emotion = session.get("emotion") if user.userType != "VS" else None
+
+    books = Recommender.getTop3(user, emotion)
+
+    greeting = Recommender.MOOD_TEXT.get(emotion, "") if emotion else ""
+    if is_customer(user):
+        why = "Based on what you browsed and bought"
+    else:
+        why = "Most purchased and browsed"
+
+    return ok(top3=[book_info(b) for b in books], greeting=greeting, why=why,
+              categories=Catalog_and_Book.categories(), authors=Catalog_and_Book.authors())
+
+
+@app.get("/api/books")
+def browse():
+    """Browse by category, author and year range."""
+    def to_year(text):
+        if not text:
+            return None
+        try:
+            return int(text)
+        except ValueError:
+            return "bad"
+
+    year_from = to_year(request.args.get("from"))
+    year_to = to_year(request.args.get("to"))
+    if year_from == "bad" or year_to == "bad":
+        return fail("Please enter a valid year range")
+
+    category = request.args.get("category", "Any")
+    author = request.args.get("author", "Any")
+    books, message = Catalog_and_Book.browse(category, author, year_from, year_to)
+    if books is None:
+        return fail(message)
+    return ok(books=[book_info(b) for b in books], message=message)
+
+
+@app.get("/api/search")
+def search():
+    """Search by keywords."""
+    words = request.args.get("q", "").strip()
+    if not words:
+        return fail("Type a keyword or upload a picture")
+    books = Catalog_and_Book.searchByKeyword(words)
+    message = "" if books else "No matching books found"
+    return ok(books=[book_info(b) for b in books], message=message)
+
+
+@app.post("/api/search/image")
+def search_image():
+    """Search by a picture of a book cover."""
+    picture = request.files.get("image")
+    if not picture:
+        return fail("Type a keyword or upload a picture")
+    books, message = Catalog_and_Book.searchByImage(picture.read(), picture.filename)
+    if books is None:
+        return fail(message)
+    return ok(books=[book_info(b) for b in books], message=message)
