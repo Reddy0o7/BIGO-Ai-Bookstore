@@ -180,3 +180,61 @@ def search_image():
     if books is None:
         return fail(message)
     return ok(books=[book_info(b) for b in books], message=message)
+
+#  one book: view, buy, rate
+
+@app.get("/api/book/<book_id>")
+def book_page(book_id):
+    """showBookPage(bookID): book info, comments, price for this user."""
+    trace("BookstoreGUI.showBookPage")
+    book = Catalog_and_Book.getBook(book_id)
+    if not book:
+        return fail("Book not found", 404)
+
+    user = current_user()
+    book.recordView()
+    if is_customer(user):     # remember what customers look at, for their top 3
+        DataStore.append("history.txt", {"userID": user.userID, "bookID": book.bookID,
+                                         "action": "view", "date": DataStore.today()})
+
+    comments = []
+    for r in reversed(RatingManager_and_TabooFilter.ratings_for(book.bookID)):   # newest first
+        comments.append({"user": r["userID"], "stars": int(r["stars"]), "comment": r["comment"],
+                         "purchaser": r["isPurchaser"] == "1", "date": r.get("date", "")})
+
+    order_lists = {row["bookID"]: row["list"] for row in DataStore.load("lists.txt")}
+    owned = is_customer(user) and RatingManager_and_TabooFilter.has_bought(user.userID, book.bookID)
+
+    return ok(book=book_info(book),
+              comments=comments,
+              onList=order_lists.get(book.bookID, ""),                     # to-order / no-order
+              yourPrice=round(book.price * (1 - user.getDiscount()), 2),   # VIP pays 10% less
+              canBuy=is_customer(user),
+              owned=owned)
+
+
+@app.post("/api/book/<book_id>/buy")
+def buy(book_id):
+    """RegisteredCustomer.purchase(): AccountManager does the balance, fine and VIP rules."""
+    book = Catalog_and_Book.getBook(book_id)
+    if not book:
+        return fail("Book not found", 404)
+    bought, message, user = AccountManager.processPurchase(current_user(), book)
+    logged_out = log_out_if_suspended(user)
+    if not bought:
+        return fail(message, loggedOut=logged_out)
+    return ok(message=message)
+
+
+@app.post("/api/book/<book_id>/rate")
+def rate(book_id):
+    """User.rateBook(): RatingManager checks taboo words and saves the stars + comment."""
+    if not Catalog_and_Book.getBook(book_id):
+        return fail("Book not found", 404)
+    form = request.get_json(force=True)
+    result, message, user = RatingManager_and_TabooFilter.submitRating(
+        current_user(), book_id, form.get("stars"), form.get("comment", ""))
+    logged_out = log_out_if_suspended(user)
+    if result != "saved":
+        return fail(message, loggedOut=logged_out, blocked=(result == "blocked"))
+    return ok(message=message)
