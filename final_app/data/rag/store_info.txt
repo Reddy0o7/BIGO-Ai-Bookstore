@@ -1,0 +1,25 @@
+The Big O Smart Bookstore is open 9am to 9pm, every day of the week, including weekends and holidays.
+
+Our store address is 160 Convent Avenue, New York, NY (sample address for this class project).
+
+The Big O team that built this bookstore is Mobin, Redwan and Sharif, for the CSc 322 software engineering course.
+
+Books can be returned within 14 days of purchase for store credit. Returned money goes back into your account balance.
+
+VIP customers get 10 percent off every purchase. A registered customer becomes a VIP after more than 3 purchases or after paying more than 200 dollars in total.
+
+Customers keep money in their account by making a deposit on the My account page. If you try to buy a book that costs more than your balance, the purchase is rejected and a 1 dollar fine is charged.
+
+An account with a negative balance is suspended and cannot log in. A suspended customer must ask the super-user to reopen the account with a deposit that makes the balance positive.
+
+Anyone can rate a book with 1 to 5 stars and a comment. Ratings from customers who bought the book count double. Books with more than 3 ratings and an average above 4 go on the to-order list, and books with an average below 2 go on the no-order list.
+
+Comments are checked against a taboo word list kept by the super-user. Taboo words are replaced with stars, and a comment with more than 3 taboo words is blocked. The author gets a warning. A registered customer with more than 2 warnings is suspended, and a VIP with more than 2 warnings goes back to a registered customer.
+
+Registered customers, VIP customers and the super-user log in with their face using the webcam or their voice using the microphone. To register, a visitor takes a few face pictures and/or records a few short voice clips.
+
+Our creative feature is emotion-aware recommendations. When you log in with your face, the system reads your expression. If you look sad it suggests uplifting books, if you look happy it suggests adventures, if you look angry it suggests calm books, and if you look surprised it suggests mysteries. The face picture is never saved.
+
+All our books are free public domain classics from Project Gutenberg, so after buying a book you can read the full text on gutenberg.org.
+
+Book categories in the store include literature, mystery, adventure, science fiction, science, children's books, philosophy and horror.
