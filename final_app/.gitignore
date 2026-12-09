@@ -1,0 +1,11 @@
+# made on each computer when you run the app, don't upload
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/secret.key
+*.tmp
+
+# registered faces and voices = private team data, don't upload
+data/faces/
+data/voices/
