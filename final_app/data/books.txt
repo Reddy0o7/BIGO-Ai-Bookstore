@@ -1,0 +1,31 @@
+bookID|title|author|category|year|price|description|moods|gutenbergID|purchaseCount|viewCount
+B001|Moby-Dick|Herman Melville|Adventure|1851|9.99|Captain Ahab hunts the great white whale across the oceans|adventure|2701|12|40
+B002|Pride and Prejudice|Jane Austen|Literature|1813|8.50|Elizabeth Bennet and Mr. Darcy clash and fall in love in English society|uplifting,calm|1342|20|55
+B003|Frankenstein|Mary Shelley|Horror|1818|7.99|A young scientist creates life and is haunted by his creature|mystery|84|15|38
+B004|Dracula|Bram Stoker|Horror|1897|9.00|A vampire travels from Transylvania to England, told through letters and diaries|mystery|345|11|30
+B005|Little Women|Louisa May Alcott|Literature|1868|8.99|Four sisters grow up together during the American Civil War|uplifting,calm|514|9|27
+B006|The Adventures of Sherlock Holmes|Arthur Conan Doyle|Mystery|1892|7.50|Twelve cases solved by the detective Sherlock Holmes and Dr. Watson|mystery|1661|14|44
+B007|Alice's Adventures in Wonderland|Lewis Carroll|Children|1865|5.99|A girl falls down a rabbit hole into a strange and funny world|uplifting,adventure|11|8|25
+B008|The Time Machine|H. G. Wells|Science Fiction|1895|6.50|A traveler builds a machine and visits the far future of humanity|adventure,mystery|35|2|6
+B009|A Tale of Two Cities|Charles Dickens|Literature|1859|8.25|Love and sacrifice in London and Paris during the French Revolution||98|2|6
+B010|On the Origin of Species|Charles Darwin|Science|1859|10.99|Darwin explains evolution by natural selection|calm|1228|2|6
+B011|Relativity: The Special and General Theory|Albert Einstein|Science|1916|9.50|Einstein explains relativity for general readers|calm|5001|2|6
+B012|The Secret Garden|Frances Hodgson Burnett|Children|1911|6.99|A lonely orphan brings a hidden garden and a sad house back to life|uplifting,calm|113|10|29
+B013|Anne of Green Gables|L. M. Montgomery|Children|1908|7.50|An imaginative, cheerful orphan girl finds a home on Prince Edward Island|uplifting|45|9|24
+B014|Emma|Jane Austen|Literature|1815|7.20|A young matchmaker in a quiet village learns about herself|calm,uplifting|158|2|6
+B015|Treasure Island|Robert Louis Stevenson|Adventure|1883|6.99|Young Jim Hawkins sails with pirates in search of buried treasure|adventure|120|8|26
+B016|Around the World in Eighty Days|Jules Verne|Adventure|1873|7.25|Phileas Fogg bets he can travel around the world in 80 days|adventure,uplifting|103|2|6
+B017|Twenty Thousand Leagues Under the Sea|Jules Verne|Science Fiction|1870|8.10|Captain Nemo explores the oceans in the submarine Nautilus|adventure|164|2|6
+B018|The War of the Worlds|H. G. Wells|Science Fiction|1898|6.75|Martians invade England with heat rays and tripods|adventure,mystery|36|2|6
+B019|The Hound of the Baskervilles|Arthur Conan Doyle|Mystery|1902|7.80|Sherlock Holmes investigates a family curse and a giant hound on the moors|mystery|2852|2|6
+B020|Strange Case of Dr Jekyll and Mr Hyde|Robert Louis Stevenson|Horror|1886|5.50|A respected doctor hides a monstrous second self|mystery|43|2|6
+B021|The Picture of Dorian Gray|Oscar Wilde|Literature|1890|7.40|A young man stays beautiful while his portrait shows his sins|mystery|174|2|6
+B022|Jane Eyre|Charlotte Bronte|Literature|1847|8.80|An orphaned governess finds love and independence|uplifting|1260|2|6
+B023|The Adventures of Tom Sawyer|Mark Twain|Adventure|1876|6.60|A clever boy has adventures along the Mississippi River|adventure,uplifting|74|2|6
+B024|Peter Pan|J. M. Barrie|Children|1911|5.75|The boy who never grows up takes Wendy to Neverland|adventure,uplifting|16|2|6
+B025|The Wonderful Wizard of Oz|L. Frank Baum|Children|1900|5.99|Dorothy follows the yellow brick road with her new friends|adventure,uplifting|55|2|6
+B026|Meditations|Marcus Aurelius|Philosophy|180|6.20|A Roman emperor's calm notes on how to live a good life|calm|2680|2|6
+B027|Walden|Henry David Thoreau|Philosophy|1854|7.10|Two years of simple living in a cabin by a quiet pond|calm|205|2|6
+B028|The Art of War|Sun Tzu|Philosophy|-500|4.99|Ancient Chinese advice on strategy and conflict||132|2|6
+B029|A Christmas Carol|Charles Dickens|Literature|1843|4.50|Scrooge is visited by three ghosts and changes his ways|uplifting|46|2|6
+B030|The Count of Monte Cristo|Alexandre Dumas|Adventure|1844|11.50|A wrongly jailed sailor escapes and plans his revenge|adventure,mystery|1184|2|6
