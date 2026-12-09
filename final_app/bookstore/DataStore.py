@@ -1,4 +1,4 @@
-""DataStore: reads and writes the local text files (no database, like the spec says).
+"""DataStore: reads and writes the local text files (no database, like the spec says).
 
 Every file is one header line, then one record per line, fields split by "|".
 """
