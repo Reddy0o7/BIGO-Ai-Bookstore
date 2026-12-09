@@ -40,3 +40,59 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 
 
 #helpers used by every page
+
+def current_user():
+    """Who is using the site right now. Anyone not logged in is a Visitor."""
+    user_id = session.get("userID")
+    if user_id:
+        user = User_and_Subclasses.get_user(user_id)
+        if user and user.status == "active":
+            return user
+        session.pop("userID", None)      # account was deleted or suspended, so log them out
+    return User_and_Subclasses.Visitor()
+
+
+def me():
+    """Info about the current user that the browser shows in the top bar."""
+    user = current_user()
+    info = user.to_json()
+    info["loggedIn"] = user.userType != "VS"
+    info["emotion"] = session.get("emotion") if info["loggedIn"] else None
+    return info
+
+
+def ok(**data):
+    """A successful answer. Also sends who is logged in and which methods ran (for the bottom bar)."""
+    data["ok"] = True
+    data["trace"] = get_trace()
+    data["me"] = me()
+    return jsonify(data)
+
+
+def fail(message, code=400, **data):
+    """An error answer. The browser shows the message to the user."""
+    data["ok"] = False
+    data["error"] = message
+    data["trace"] = get_trace()
+    data["me"] = me()
+    return jsonify(data), code
+
+
+def book_info(book):
+    """A book plus its weighted star rating, ready to show on a card."""
+    info = book.to_json()
+    info["rating"] = RatingManager_and_TabooFilter.weightedAverage(book.bookID)
+    info["ratingCount"] = len(RatingManager_and_TabooFilter.ratings_for(book.bookID))
+    return info
+
+
+def log_out_if_suspended(user):
+    """A fine or a warning can suspend the account. If so, log the user out right away."""
+    if user.status == "suspended" and session.get("userID") == user.userID:
+        session.clear()
+        return True
+    return False
+
+
+def is_customer(user):
+    return user.userType in ("RC", "VC")
