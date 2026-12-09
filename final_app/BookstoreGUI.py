@@ -238,3 +238,15 @@ def rate(book_id):
     if result != "saved":
         return fail(message, loggedOut=logged_out, blocked=(result == "blocked"))
     return ok(message=message)
+
+#  chat box
+
+@app.post("/api/chat")
+def chat():
+    """showChatBox(): the question goes to ChatBot (RAG first, then the LLM)."""
+    trace("BookstoreGUI.showChatBox")
+    question = (request.get_json(force=True).get("question") or "").strip()
+    if not question:
+        return fail("Type a question first")
+    reply = ChatBot.answer(question, current_user(), session.get("emotion"))
+    return ok(**reply)
