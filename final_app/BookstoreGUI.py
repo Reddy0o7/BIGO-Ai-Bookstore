@@ -311,3 +311,55 @@ def register():
     if error:
         return fail(error)
     return ok(message=f"Welcome, {user.name}! Your account is ready. Now log in with your face or voice.")
+
+# Logging in has 2 steps:
+#   step 1 (face or voice) finds who it looks/sounds like and remembers them as "pending"
+#   step 2 (confirm) happens after the user answers "Is this you?"
+
+@app.post("/api/login/face")
+def login_face():
+    """Step 1 with face: AuthManager.loginByFace() also reads the mood (our creative feature)."""
+    trace("BookstoreGUI.showLoginScreen")
+    form = request.get_json(force=True)
+    user, emotion, confidence, error = AuthManager.loginByFace(form.get("descriptor"),
+                                                               form.get("expressions"))
+    if error:
+        return fail(error)
+    session["pending"] = {"userID": user.userID, "emotion": emotion}
+    return ok(candidate=user.name, confidence=round(confidence, 2), emotion=emotion)
+
+
+@app.post("/api/login/voice")
+def login_voice():
+    """Step 1 with voice: AuthManager.loginByVoice()"""
+    trace("BookstoreGUI.showLoginScreen")
+    clips = read_voice_clips([request.get_json(force=True).get("clip", "")])
+    if not clips:
+        return fail("No recording received")
+    user, confidence, error = AuthManager.loginByVoice(clips[0])
+    if error:
+        return fail(error)
+    session["pending"] = {"userID": user.userID, "emotion": None}
+    return ok(candidate=user.name, confidence=round(confidence, 2))
+
+
+@app.post("/api/login/confirm")
+def login_confirm():
+    """Step 2: the user clicked Yes or No on "Is this you?"."""
+    pending = session.pop("pending", None)
+    if not pending:
+        return fail("Please log in again")
+    if not request.get_json(force=True).get("yes"):
+        return fail("Login cancelled")
+    user, error = AuthManager.confirmLogin(pending["userID"])     # stops suspended accounts
+    if error:
+        return fail(error)
+    session["userID"] = user.userID
+    session["emotion"] = pending["emotion"]
+    return ok(message=f"Welcome back, {user.name}!")
+
+
+@app.post("/api/logout")
+def logout():
+    session.clear()
+    return ok()
