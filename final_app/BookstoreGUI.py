@@ -363,3 +363,76 @@ def login_confirm():
 def logout():
     session.clear()
     return ok()
+
+#  super-user (admin panel)
+
+def is_super_user():
+    return current_user().userType == "SU"
+
+
+@app.get("/api/admin")
+def admin():
+    """showAdminPanel(): finance report, taboo words, all accounts."""
+    trace("BookstoreGUI.showAdminPanel")
+    if not is_super_user():
+        return fail("Access denied", 403)
+
+    accounts = []
+    for user in User_and_Subclasses.all_users():
+        info = user.to_json()
+        info["face"] = FaceRecognizer.enrolled(user.userID)
+        info["voice"] = VoiceRecognizer.enrolled(user.userID)
+        accounts.append(info)
+
+    return ok(report=AccountManager.financeReport(),
+              titles={b.bookID: b.title for b in Catalog_and_Book.all_books()},
+              taboo=TabooFilter.words(),
+              users=accounts,
+              categories=Catalog_and_Book.categories(),
+              moods=Catalog_and_Book.MOODS)
+
+
+@app.post("/api/admin/book")
+def admin_add_book():
+    """SuperUser.addBook(): the form fields plus an optional cover picture."""
+    trace("SuperUser.addBook")
+    if not is_super_user():
+        return fail("Access denied", 403)
+    info = request.form.to_dict()
+    info["moods"] = request.form.getlist("moods")
+    cover = request.files.get("cover")
+    cover_bytes = cover.read() if cover and cover.filename else None
+    book, error = Catalog_and_Book.addBook(info, cover_bytes)
+    if error:
+        return fail(error)
+    return ok(message=f"Added {book.title} as {book.bookID}", bookID=book.bookID)
+
+
+@app.post("/api/admin/taboo")
+def admin_taboo():
+    """SuperUser.editTabooList(): add or remove one word."""
+    trace("SuperUser.editTabooList")
+    if not is_super_user():
+        return fail("Access denied", 403)
+    form = request.get_json(force=True)
+    word = form.get("word", "")
+    if form.get("action") == "add":
+        error = TabooFilter.addWord(word)
+    else:
+        error = TabooFilter.removeWord(word)
+    if error:
+        return fail(error)
+    return ok(taboo=TabooFilter.words())
+
+
+@app.post("/api/admin/reopen")
+def admin_reopen():
+    """SuperUser.reopenAccount(): deposit money into a suspended account to make it active again."""
+    trace("SuperUser.reopenAccount")
+    if not is_super_user():
+        return fail("Access denied", 403)
+    form = request.get_json(force=True)
+    error = AccountManager.reopen(form.get("userID", ""), form.get("amount"))
+    if error:
+        return fail(error)
+    return ok(message=f"{form.get('userID')} is active again")
