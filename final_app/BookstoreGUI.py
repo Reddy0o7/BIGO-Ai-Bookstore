@@ -96,3 +96,20 @@ def log_out_if_suspended(user):
 
 def is_customer(user):
     return user.userType in ("RC", "VC")
+
+# the page itself
+
+@app.route("/")
+def index():
+    return render_template("BookstoreGUI.html")
+
+
+@app.get("/api/status")
+def status():
+    """Is Ollama running? Does the super-user still need to set up a face or voice?"""
+    su_needs_setup = []
+    for user in User_and_Subclasses.all_users():
+        if user.userType == "SU" and not FaceRecognizer.enrolled(user.userID) \
+                and not VoiceRecognizer.enrolled(user.userID):
+            su_needs_setup.append(user.userID)
+    return ok(ollama=OllamaLLM.available(), suSetupNeeded=su_needs_setup)
