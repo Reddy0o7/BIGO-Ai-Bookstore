@@ -1,0 +1,21 @@
+""DataStore: reads and writes the local text files (no database, like the spec says).
+
+Every file is one header line, then one record per line, fields split by "|".
+"""
+import os
+import threading
+from datetime import date
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(BASE, "data")
+
+HEADERS = {
+    "users.txt": ["userID", "name", "userType", "balance", "warnings", "status",
+                  "purchaseCount", "totalPaid"],
+    "books.txt": ["bookID", "title", "author", "category", "year", "price", "description",
+                  "moods", "gutenbergID", "purchaseCount", "viewCount"],
+    "history.txt": ["userID", "bookID", "action", "date"],
+    "ratings.txt": ["ratingID", "bookID", "userID", "stars", "comment", "isPurchaser", "date"],
+    "transactions.txt": ["transID", "userID", "bookID", "type", "amount", "date"],
+    "lists.txt": ["bookID", "list"],
+}
