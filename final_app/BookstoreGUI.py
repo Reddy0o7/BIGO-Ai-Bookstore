@@ -34,3 +34,9 @@ if not os.path.exists(key_file):
     with open(key_file, "w") as f:
         f.write(secrets.token_hex(16))
 app.secret_key = open(key_file).read().strip()
+
+# biggest upload allowed (cover pictures, voice clips): 20 MB
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
+
+
+#helpers used by every page
