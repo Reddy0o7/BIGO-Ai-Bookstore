@@ -250,3 +250,36 @@ def chat():
         return fail("Type a question first")
     reply = ChatBot.answer(question, current_user(), session.get("emotion"))
     return ok(**reply)
+
+#  my account
+
+@app.get("/api/account")
+def account():
+    """My account page: purchases, deposits and fines."""
+    user = current_user()
+    if user.userType == "VS":
+        return fail("Please log in", 401)
+
+    titles = {b.bookID: b.title for b in Catalog_and_Book.all_books()}
+    history = []
+    for t in DataStore.load("transactions.txt"):
+        if t["userID"] == user.userID:
+            t["title"] = titles.get(t["bookID"], "")
+            history.append(t)
+
+    return ok(transactions=list(reversed(history)),        # newest first
+              face=FaceRecognizer.enrolled(user.userID),
+              voice=VoiceRecognizer.enrolled(user.userID))
+
+
+@app.post("/api/deposit")
+def deposit():
+    """RegisteredCustomer.deposit()"""
+    user = current_user()
+    if not is_customer(user):
+        return fail("Only customers can deposit money")
+    amount = request.get_json(force=True).get("amount")
+    user, error = AccountManager.deposit(user, amount)
+    if error:
+        return fail(error)
+    return ok(message=f"Deposited. New balance ${user.balance:.2f}")
