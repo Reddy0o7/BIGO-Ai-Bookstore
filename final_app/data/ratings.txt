@@ -1,0 +1,12 @@
+ratingID|bookID|userID|stars|comment|isPurchaser|date
+R0001|B006|tom|5|Holmes is the best.|1|2026-11-20
+R0002|B006|lisa|5|Clever stories.|0|2026-11-20
+R0003|B006|visitor|4|Fun to read.|0|2026-11-20
+R0004|B006|kate22|5|Loved every case.|0|2026-11-20
+R0005|B002|lisa|5|My favorite romance.|1|2026-11-20
+R0006|B001|tom|4|Long but great.|1|2026-11-20
+R0007|B028|visitor|1|Too short and dry.|0|2026-11-20
+R0008|B028|lisa|2|Not for me.|0|2026-11-20
+R0009|B028|tom|1|Boring.|0|2026-11-20
+R0010|B028|kate22|2|Meh.|0|2026-11-20
+R0011|B004|kate22|4|Creepy in a good way.|1|2026-11-20

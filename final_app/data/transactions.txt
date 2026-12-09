@@ -1,0 +1,13 @@
+transID|userID|bookID|type|amount|date
+T0001|lisa|B002|purchase|8.50|2026-11-20
+T0002|lisa|B005|purchase|8.99|2026-11-20
+T0003|tom|B006|purchase|7.50|2026-11-20
+T0004|tom|B019|purchase|7.80|2026-11-20
+T0005|tom|B030|purchase|11.50|2026-11-20
+T0006|tom|B001|purchase|8.99|2026-11-20
+T0007|tom|B015|purchase|6.29|2026-11-20
+T0008|kate22|B004|purchase|9.00|2026-11-20
+T0009|lisa||deposit|50.00|2026-11-20
+T0010|tom||deposit|100.00|2026-11-20
+T0011|kate22||deposit|9.00|2026-11-20
+T0012|kate22||fine|1.00|2026-11-20

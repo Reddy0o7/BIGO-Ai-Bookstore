@@ -1,0 +1,5 @@
+userID|name|userType|balance|warnings|status|purchaseCount|totalPaid
+admin|Super User|SU|0|0|active|0|0
+lisa|Lisa|RC|32.51|1|active|2|17.49
+tom|Tom|VC|57.92|0|active|5|42.08
+kate22|Kate|RC|-1.0|0|suspended|1|9.0

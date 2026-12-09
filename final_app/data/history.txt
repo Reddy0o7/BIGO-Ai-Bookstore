@@ -1,0 +1,10 @@
+userID|bookID|action|date
+lisa|B002|purchase|2026-11-20
+lisa|B014|view|2026-11-20
+lisa|B005|purchase|2026-11-20
+tom|B006|purchase|2026-11-20
+tom|B019|purchase|2026-11-20
+tom|B030|purchase|2026-11-20
+tom|B001|purchase|2026-11-20
+tom|B015|purchase|2026-11-20
+kate22|B004|purchase|2026-11-20
