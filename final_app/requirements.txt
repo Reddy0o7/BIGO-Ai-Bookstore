@@ -1,0 +1,13 @@
+# Python packages the app needs. run_mac.command / run_windows.bat install these automatically.
+
+flask>=3.0                      # web server that runs the site at localhost:5050 (BookstoreGUI.py)
+
+numpy>=1.24                     # math on lists of numbers, used to compare face and voice features
+
+pillow>=10.1                    # opens and edits pictures (book covers, uploaded search pictures)
+
+opencv-python-headless>=4.8     # computer vision, used for search by picture (matching a photo to a cover)
+
+python_speech_features>=0.6     # turns a voice clip into MFCC numbers for voice login
+
+scipy>=1.10                     # math library that python_speech_features needs to work
